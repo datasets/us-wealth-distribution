@@ -1,0 +1,635 @@
+{
+  "name": "us-wealth-distribution",
+  "title": "US Household Wealth by Wealth Group, 1989 to 2026 (Federal Reserve DFA)",
+  "description": "Quarterly US household net worth, assets and liabilities for the top 0.1%, next 0.9%, next 9%, next 40% and bottom 50% of households by wealth, from the Federal Reserve's Distributional Financial Accounts, 1989 Q3 to 2026 Q2. The top 0.1% (about 137,000 households) held about 15% of the $186 trillion total in 2026 Q2, up from under 9% in 1989; the bottom 50% (about 68 million households) held 2.3%. Updated quarterly.",
+  "version": "1.0.0",
+  "status": "monitored",
+  "homepage": "https://github.com/datasets/us-wealth-distribution",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: published by the Board of Governors of the Federal Reserve System. The Board's website says: \"Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.\"",
+      "path": "https://www.federalreserve.gov/disclaimer.htm"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Federal Reserve Board, Distributional Financial Accounts (DFA), data last updated September 18, 2026",
+      "path": "https://www.federalreserve.gov/releases/z1/dataviz/dfa/"
+    },
+    {
+      "title": "DFA data download (dfa.zip: all DFA tables, with data definitions)",
+      "path": "https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip"
+    }
+  ],
+  "keywords": [
+    "wealth inequality",
+    "US household wealth",
+    "top 0.1% wealth share",
+    "wealth distribution",
+    "Distributional Financial Accounts",
+    "net worth by percentile",
+    "Federal Reserve",
+    "Financial Accounts Z.1",
+    "household balance sheet"
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "minRows": 700,
+      "resources": {
+        "wealth-by-group": {
+          "key": [
+            "quarter",
+            "group"
+          ],
+          "dateField": "quarter_end"
+        },
+        "wealth-shares-by-group": {
+          "key": [
+            "quarter",
+            "group"
+          ],
+          "dateField": "quarter_end"
+        },
+        "asset-mix-by-group": {
+          "key": [
+            "quarter",
+            "group"
+          ],
+          "dateField": "quarter_end"
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "wealth-by-group",
+      "path": "data/wealth-by-group.csv",
+      "title": "Household net worth, assets and liabilities by wealth group, US$ million (levels)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "quarter",
+            "type": "string",
+            "description": "Quarter as the Fed labels it, for example 1989:Q3."
+          },
+          {
+            "name": "quarter_end",
+            "type": "date",
+            "description": "Last day of the quarter (ISO date; the DFA are end-of-quarter balance sheets)."
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Wealth percentile group, as the Fed codes it: TopPt1 (top 0.1%), RemainingTop1 (next 0.9%, the 99th to 99.9th percentile), Next9 (next 9%, 90th to 99th), Next40 (next 40%, 50th to 90th), Bottom50 (bottom 50%). Households are ranked by net worth."
+          },
+          {
+            "name": "group_label",
+            "type": "string",
+            "description": "Readable label for group: Top 0.1%, Next 0.9%, Next 9%, Next 40%, Bottom 50%."
+          },
+          {
+            "name": "households",
+            "type": "integer",
+            "description": "Number of households in the group (the Fed's Household count)."
+          },
+          {
+            "name": "minimum_wealth_cutoff_usd",
+            "type": "integer",
+            "description": "Minimum net worth, in dollars, to be in the group (the Fed's Minimum Wealth Cutoff). Published only for quarters that fall on a Survey of Consumer Finances year (third quarter of 1989, 1992, 1995, ... 2022), and blank for the Bottom 50% (no lower bound) and every other quarter."
+          },
+          {
+            "name": "net_worth_per_household_usd",
+            "type": "integer",
+            "description": "Computed here: net_worth (millions of dollars) times one million divided by households, in dollars. The mean net worth of a household in the group, not the median."
+          },
+          {
+            "name": "assets",
+            "type": "integer",
+            "description": "Total assets (nonfinancial plus financial). US$ million, current prices."
+          },
+          {
+            "name": "nonfinancial_assets",
+            "type": "integer",
+            "description": "Nonfinancial assets: real estate plus consumer durables. US$ million, current prices."
+          },
+          {
+            "name": "real_estate",
+            "type": "integer",
+            "description": "Real estate: owner-occupied real estate including vacant land and mobile homes, at market value. US$ million, current prices."
+          },
+          {
+            "name": "consumer_durables",
+            "type": "integer",
+            "description": "Consumer durables: cars and trucks, furniture, appliances, electronics, boats, jewellery and the like, at current cost. US$ million, current prices."
+          },
+          {
+            "name": "financial_assets",
+            "type": "integer",
+            "description": "Financial assets: everything other than real estate and consumer durables. US$ million, current prices."
+          },
+          {
+            "name": "deposits",
+            "type": "integer",
+            "description": "Deposits: checkable deposits and currency plus time deposits and short-term investments. US$ million, current prices."
+          },
+          {
+            "name": "money_market_fund_shares",
+            "type": "integer",
+            "description": "Money market fund shares. US$ million, current prices."
+          },
+          {
+            "name": "debt_securities",
+            "type": "integer",
+            "description": "Debt securities (US government and municipal securities plus corporate and foreign bonds). US$ million, current prices."
+          },
+          {
+            "name": "us_government_and_municipal_securities",
+            "type": "integer",
+            "description": "US government and municipal securities. US$ million, current prices."
+          },
+          {
+            "name": "corporate_and_foreign_bonds",
+            "type": "integer",
+            "description": "Corporate and foreign bonds. US$ million, current prices."
+          },
+          {
+            "name": "loans_assets",
+            "type": "integer",
+            "description": "Loans held as assets (other loans and advances plus mortgages owed to the group). US$ million, current prices."
+          },
+          {
+            "name": "other_loans_and_advances_assets",
+            "type": "integer",
+            "description": "Other loans and advances held as assets. US$ million, current prices."
+          },
+          {
+            "name": "mortgages_assets",
+            "type": "integer",
+            "description": "Mortgages owed to the group (held as an asset). US$ million, current prices."
+          },
+          {
+            "name": "corporate_equities_and_mutual_fund_shares",
+            "type": "integer",
+            "description": "Corporate equities and mutual fund shares, excluding those held through defined contribution pension plans (which are in dc_pension_entitlements). US$ million, current prices."
+          },
+          {
+            "name": "life_insurance_reserves",
+            "type": "integer",
+            "description": "Life insurance reserves. US$ million, current prices."
+          },
+          {
+            "name": "annuities",
+            "type": "integer",
+            "description": "Annuities. US$ million, current prices."
+          },
+          {
+            "name": "dc_pension_entitlements",
+            "type": "integer",
+            "description": "Defined contribution pension entitlements (the Fed counts the stocks and funds held in DC plans here, not in equities). US$ million, current prices."
+          },
+          {
+            "name": "db_pension_entitlements",
+            "type": "integer",
+            "description": "Defined benefit pension entitlements: accrued benefits to be paid in future from defined benefit plans. US$ million, current prices."
+          },
+          {
+            "name": "miscellaneous_other_equity",
+            "type": "integer",
+            "description": "Miscellaneous other equity: proprietors' equity in unincorporated (private, non-publicly traded) businesses, including real estate owned to rent out. The Fed's simplified tables call this \"Unincorporated businesses\". US$ million, current prices."
+          },
+          {
+            "name": "miscellaneous_assets",
+            "type": "integer",
+            "description": "Miscellaneous assets. US$ million, current prices."
+          },
+          {
+            "name": "liabilities",
+            "type": "integer",
+            "description": "Total liabilities. US$ million, current prices."
+          },
+          {
+            "name": "loans_liabilities",
+            "type": "integer",
+            "description": "Loans owed (home mortgages, consumer credit, depository institution loans n.e.c. and other loans and advances). US$ million, current prices."
+          },
+          {
+            "name": "home_mortgages",
+            "type": "integer",
+            "description": "Home mortgages: residential mortgage loans as reported by lenders. US$ million, current prices."
+          },
+          {
+            "name": "consumer_credit",
+            "type": "integer",
+            "description": "Consumer credit: credit card, student loan, vehicle and other consumer loan balances. US$ million, current prices."
+          },
+          {
+            "name": "depository_institutions_loans_nec",
+            "type": "integer",
+            "description": "Depository institutions loans not elsewhere classified. US$ million, current prices."
+          },
+          {
+            "name": "other_loans_and_advances_liabilities",
+            "type": "integer",
+            "description": "Other loans and advances owed. US$ million, current prices."
+          },
+          {
+            "name": "deferred_and_unpaid_life_insurance_premiums",
+            "type": "integer",
+            "description": "Deferred and unpaid life insurance premiums owed. US$ million, current prices."
+          },
+          {
+            "name": "net_worth",
+            "type": "integer",
+            "description": "Net worth: total assets less total liabilities. US$ million, current prices."
+          }
+        ],
+        "primaryKey": [
+          "quarter",
+          "group"
+        ]
+      }
+    },
+    {
+      "name": "wealth-shares-by-group",
+      "path": "data/wealth-shares-by-group.csv",
+      "title": "Each wealth group's share of all households' net worth, assets and liabilities, %",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "quarter",
+            "type": "string",
+            "description": "Quarter as the Fed labels it, for example 1989:Q3."
+          },
+          {
+            "name": "quarter_end",
+            "type": "date",
+            "description": "Last day of the quarter (ISO date; the DFA are end-of-quarter balance sheets)."
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Wealth percentile group, as the Fed codes it: TopPt1 (top 0.1%), RemainingTop1 (next 0.9%, the 99th to 99.9th percentile), Next9 (next 9%, 90th to 99th), Next40 (next 40%, 50th to 90th), Bottom50 (bottom 50%). Households are ranked by net worth."
+          },
+          {
+            "name": "group_label",
+            "type": "string",
+            "description": "Readable label for group: Top 0.1%, Next 0.9%, Next 9%, Next 40%, Bottom 50%."
+          },
+          {
+            "name": "assets_pct",
+            "type": "number",
+            "description": "Share of all households' assets held by this group, % (the Fed's rounding to 0.1). Total assets (nonfinancial plus financial)."
+          },
+          {
+            "name": "nonfinancial_assets_pct",
+            "type": "number",
+            "description": "Share of all households' nonfinancial assets held by this group, % (the Fed's rounding to 0.1). Nonfinancial assets: real estate plus consumer durables."
+          },
+          {
+            "name": "real_estate_pct",
+            "type": "number",
+            "description": "Share of all households' real estate held by this group, % (the Fed's rounding to 0.1). Real estate: owner-occupied real estate including vacant land and mobile homes, at market value."
+          },
+          {
+            "name": "consumer_durables_pct",
+            "type": "number",
+            "description": "Share of all households' consumer durables held by this group, % (the Fed's rounding to 0.1). Consumer durables: cars and trucks, furniture, appliances, electronics, boats, jewellery and the like, at current cost."
+          },
+          {
+            "name": "financial_assets_pct",
+            "type": "number",
+            "description": "Share of all households' financial assets held by this group, % (the Fed's rounding to 0.1). Financial assets: everything other than real estate and consumer durables."
+          },
+          {
+            "name": "deposits_pct",
+            "type": "number",
+            "description": "Share of all households' deposits held by this group, % (the Fed's rounding to 0.1). Deposits: checkable deposits and currency plus time deposits and short-term investments."
+          },
+          {
+            "name": "money_market_fund_shares_pct",
+            "type": "number",
+            "description": "Share of all households' money market fund shares held by this group, % (the Fed's rounding to 0.1). Money market fund shares."
+          },
+          {
+            "name": "debt_securities_pct",
+            "type": "number",
+            "description": "Share of all households' debt securities held by this group, % (the Fed's rounding to 0.1). Debt securities (US government and municipal securities plus corporate and foreign bonds)."
+          },
+          {
+            "name": "us_government_and_municipal_securities_pct",
+            "type": "number",
+            "description": "Share of all households' us government and municipal securities held by this group, % (the Fed's rounding to 0.1). US government and municipal securities."
+          },
+          {
+            "name": "corporate_and_foreign_bonds_pct",
+            "type": "number",
+            "description": "Share of all households' corporate and foreign bonds held by this group, % (the Fed's rounding to 0.1). Corporate and foreign bonds."
+          },
+          {
+            "name": "loans_assets_pct",
+            "type": "number",
+            "description": "Share of all households' loans assets held by this group, % (the Fed's rounding to 0.1). Loans held as assets (other loans and advances plus mortgages owed to the group)."
+          },
+          {
+            "name": "other_loans_and_advances_assets_pct",
+            "type": "number",
+            "description": "Share of all households' other loans and advances assets held by this group, % (the Fed's rounding to 0.1). Other loans and advances held as assets."
+          },
+          {
+            "name": "mortgages_assets_pct",
+            "type": "number",
+            "description": "Share of all households' mortgages assets held by this group, % (the Fed's rounding to 0.1). Mortgages owed to the group (held as an asset)."
+          },
+          {
+            "name": "corporate_equities_and_mutual_fund_shares_pct",
+            "type": "number",
+            "description": "Share of all households' corporate equities and mutual fund shares held by this group, % (the Fed's rounding to 0.1). Corporate equities and mutual fund shares, excluding those held through defined contribution pension plans (which are in dc_pension_entitlements)."
+          },
+          {
+            "name": "life_insurance_reserves_pct",
+            "type": "number",
+            "description": "Share of all households' life insurance reserves held by this group, % (the Fed's rounding to 0.1). Life insurance reserves."
+          },
+          {
+            "name": "annuities_pct",
+            "type": "number",
+            "description": "Share of all households' annuities held by this group, % (the Fed's rounding to 0.1). Annuities."
+          },
+          {
+            "name": "dc_pension_entitlements_pct",
+            "type": "number",
+            "description": "Share of all households' dc pension entitlements held by this group, % (the Fed's rounding to 0.1). Defined contribution pension entitlements (the Fed counts the stocks and funds held in DC plans here, not in equities)."
+          },
+          {
+            "name": "db_pension_entitlements_pct",
+            "type": "number",
+            "description": "Share of all households' db pension entitlements held by this group, % (the Fed's rounding to 0.1). Defined benefit pension entitlements: accrued benefits to be paid in future from defined benefit plans."
+          },
+          {
+            "name": "miscellaneous_other_equity_pct",
+            "type": "number",
+            "description": "Share of all households' miscellaneous other equity held by this group, % (the Fed's rounding to 0.1). Miscellaneous other equity: proprietors' equity in unincorporated (private, non-publicly traded) businesses, including real estate owned to rent out. The Fed's simplified tables call this \"Unincorporated businesses\"."
+          },
+          {
+            "name": "miscellaneous_assets_pct",
+            "type": "number",
+            "description": "Share of all households' miscellaneous assets held by this group, % (the Fed's rounding to 0.1). Miscellaneous assets."
+          },
+          {
+            "name": "liabilities_pct",
+            "type": "number",
+            "description": "Share of all households' liabilities held by this group, % (the Fed's rounding to 0.1). Total liabilities."
+          },
+          {
+            "name": "loans_liabilities_pct",
+            "type": "number",
+            "description": "Share of all households' loans liabilities held by this group, % (the Fed's rounding to 0.1). Loans owed (home mortgages, consumer credit, depository institution loans n.e.c. and other loans and advances)."
+          },
+          {
+            "name": "home_mortgages_pct",
+            "type": "number",
+            "description": "Share of all households' home mortgages held by this group, % (the Fed's rounding to 0.1). Home mortgages: residential mortgage loans as reported by lenders."
+          },
+          {
+            "name": "consumer_credit_pct",
+            "type": "number",
+            "description": "Share of all households' consumer credit held by this group, % (the Fed's rounding to 0.1). Consumer credit: credit card, student loan, vehicle and other consumer loan balances."
+          },
+          {
+            "name": "depository_institutions_loans_nec_pct",
+            "type": "number",
+            "description": "Share of all households' depository institutions loans nec held by this group, % (the Fed's rounding to 0.1). Depository institutions loans not elsewhere classified."
+          },
+          {
+            "name": "other_loans_and_advances_liabilities_pct",
+            "type": "number",
+            "description": "Share of all households' other loans and advances liabilities held by this group, % (the Fed's rounding to 0.1). Other loans and advances owed."
+          },
+          {
+            "name": "deferred_and_unpaid_life_insurance_premiums_pct",
+            "type": "number",
+            "description": "Share of all households' deferred and unpaid life insurance premiums held by this group, % (the Fed's rounding to 0.1). Deferred and unpaid life insurance premiums owed."
+          },
+          {
+            "name": "net_worth_pct",
+            "type": "number",
+            "description": "Share of all households' net worth held by this group, % (the Fed's rounding to 0.1). Net worth: total assets less total liabilities."
+          }
+        ],
+        "primaryKey": [
+          "quarter",
+          "group"
+        ]
+      }
+    },
+    {
+      "name": "asset-mix-by-group",
+      "path": "data/asset-mix-by-group.csv",
+      "title": "What each wealth group's assets are made of, % of the group's total assets (computed)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "quarter",
+            "type": "string",
+            "description": "Quarter as the Fed labels it, for example 1989:Q3."
+          },
+          {
+            "name": "quarter_end",
+            "type": "date",
+            "description": "Last day of the quarter (ISO date; the DFA are end-of-quarter balance sheets)."
+          },
+          {
+            "name": "group",
+            "type": "string",
+            "description": "Wealth percentile group, as the Fed codes it: TopPt1 (top 0.1%), RemainingTop1 (next 0.9%, the 99th to 99.9th percentile), Next9 (next 9%, 90th to 99th), Next40 (next 40%, 50th to 90th), Bottom50 (bottom 50%). Households are ranked by net worth."
+          },
+          {
+            "name": "group_label",
+            "type": "string",
+            "description": "Readable label for group: Top 0.1%, Next 0.9%, Next 9%, Next 40%, Bottom 50%."
+          },
+          {
+            "name": "real_estate_pct_of_assets",
+            "type": "number",
+            "description": "real estate as % of the group's total assets (computed here from wealth-by-group.csv)."
+          },
+          {
+            "name": "consumer_durables_pct_of_assets",
+            "type": "number",
+            "description": "consumer durables as % of the group's total assets (computed here from wealth-by-group.csv)."
+          },
+          {
+            "name": "deposits_pct_of_assets",
+            "type": "number",
+            "description": "deposits as % of the group's total assets (computed here from wealth-by-group.csv)."
+          },
+          {
+            "name": "money_market_fund_shares_pct_of_assets",
+            "type": "number",
+            "description": "money market fund shares as % of the group's total assets (computed here from wealth-by-group.csv)."
+          },
+          {
+            "name": "debt_securities_pct_of_assets",
+            "type": "number",
+            "description": "debt securities as % of the group's total assets (computed here from wealth-by-group.csv)."
+          },
+          {
+            "name": "loans_assets_pct_of_assets",
+            "type": "number",
+            "description": "loans assets as % of the group's total assets (computed here from wealth-by-group.csv)."
+          },
+          {
+            "name": "corporate_equities_and_mutual_fund_shares_pct_of_assets",
+            "type": "number",
+            "description": "corporate equities and mutual fund shares as % of the group's total assets (computed here from wealth-by-group.csv)."
+          },
+          {
+            "name": "life_insurance_reserves_pct_of_assets",
+            "type": "number",
+            "description": "life insurance reserves as % of the group's total assets (computed here from wealth-by-group.csv)."
+          },
+          {
+            "name": "annuities_pct_of_assets",
+            "type": "number",
+            "description": "annuities as % of the group's total assets (computed here from wealth-by-group.csv)."
+          },
+          {
+            "name": "dc_pension_entitlements_pct_of_assets",
+            "type": "number",
+            "description": "dc pension entitlements as % of the group's total assets (computed here from wealth-by-group.csv)."
+          },
+          {
+            "name": "db_pension_entitlements_pct_of_assets",
+            "type": "number",
+            "description": "db pension entitlements as % of the group's total assets (computed here from wealth-by-group.csv)."
+          },
+          {
+            "name": "miscellaneous_other_equity_pct_of_assets",
+            "type": "number",
+            "description": "miscellaneous other equity as % of the group's total assets (computed here from wealth-by-group.csv)."
+          },
+          {
+            "name": "miscellaneous_assets_pct_of_assets",
+            "type": "number",
+            "description": "miscellaneous assets as % of the group's total assets (computed here from wealth-by-group.csv)."
+          },
+          {
+            "name": "liabilities_pct_of_assets",
+            "type": "number",
+            "description": "liabilities as % of the group's total assets (computed here from wealth-by-group.csv). Liabilities are expressed against assets, so they are not part of the 100%."
+          },
+          {
+            "name": "home_mortgages_pct_of_assets",
+            "type": "number",
+            "description": "home mortgages as % of the group's total assets (computed here from wealth-by-group.csv). Liabilities are expressed against assets, so they are not part of the 100%."
+          },
+          {
+            "name": "consumer_credit_pct_of_assets",
+            "type": "number",
+            "description": "consumer credit as % of the group's total assets (computed here from wealth-by-group.csv). Liabilities are expressed against assets, so they are not part of the 100%."
+          }
+        ],
+        "primaryKey": [
+          "quarter",
+          "group"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "net-worth-share-top-and-bottom",
+      "title": "Share of US household net worth: top 0.1% and bottom 50%",
+      "description": "Each group's share of all household net worth, %. The top 0.1% (about 137,000 households) rose from 8.6% in 1989 to 15% in 2026 Q2; the bottom 50% (about 68 million households) fell from 3.5% to a low of about 0.4% in 2010 to 2012 and stands at 2.3%.",
+      "resourceName": "wealth-shares-by-group",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 48,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "tickFormat": ",d",
+          "grid": true,
+          "domain": [
+            0,
+            16
+          ],
+          "label": "% of household net worth"
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "quarter_end",
+            "y": "net_worth_pct",
+            "stroke": "#111827",
+            "sort": "quarter_end",
+            "filter": [
+              {
+                "field": "group",
+                "eq": "TopPt1"
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "quarter_end",
+            "y": "net_worth_pct",
+            "stroke": "#8b929d",
+            "sort": "quarter_end",
+            "filter": [
+              {
+                "field": "group",
+                "eq": "Bottom50"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "quarter_end": "2026-06-30",
+                "v": 15,
+                "label": "Top 0.1%: 15%"
+              }
+            ],
+            "x": "quarter_end",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "textAnchor": "end"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "quarter_end": "2026-06-30",
+                "v": 2.3,
+                "label": "Bottom 50%: 2.3%"
+              }
+            ],
+            "x": "quarter_end",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "textAnchor": "end"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "url": "https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip (member dfa-networth-levels-detail.csv)",
+    "file": "dfa-networth-levels-detail.csv",
+    "retrieved": "2026-12-09",
+    "bytes": 164017,
+    "sha256": "0ee4f48fc564fb172e0a90cca8ef325b0f8675bc89ee892e715487a5bbc59a0b"
+  },
+  {
+    "url": "https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip (member dfa-networth-shares-detail.csv)",
+    "file": "dfa-networth-shares-detail.csv",
+    "retrieved": "2026-12-09",
+    "bytes": 112737,
+    "sha256": "9b4fa96371bf941475893f37d70db2c8029c1a8a1225fcb5cbf87242cd9d6359"
+  },
+  {
+    "url": "https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip (member dfa-data-definitions.txt)",
+    "file": "dfa-data-definitions.txt",
+    "retrieved": "2026-12-09",
+    "bytes": 1904,
+    "sha256": "c6a3d315f6b1d059669ef0bbabda48c188790f007d5d5360af4924a84a69680e"
+  },
+  {
+    "url": "https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip (member dfa-general-levels-detail-dictionary.txt)",
+    "file": "dfa-general-levels-detail-dictionary.txt",
+    "retrieved": "2026-12-09",
+    "bytes": 1926,
+    "sha256": "4689e9f10a1cc6439d973d221364c65d499a72bde653526723a4411efdc570cc"
+  },
+  {
+    "url": "https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip (member dfa-general-shares-detail-dictionary.txt)",
+    "file": "dfa-general-shares-detail-dictionary.txt",
+    "retrieved": "2026-12-09",
+    "bytes": 1865,
+    "sha256": "92a2516dbf4486f7a1db332f21abcd7ce9c91f52e7cefe386aaa9a8bff1df1ec"
+  },
+  {
+    "url": "https://www.federalreserve.gov/releases/z1/dataviz/dfa/",
+    "file": "dfa-page.html",
+    "retrieved": "2026-12-09",
+    "bytes": 55298,
+    "sha256": "915fde178ed4ddba0d4325539af59a1c259cd46ef3cb02052e526750201a005a"
+  },
+  {
+    "url": "https://www.federalreserve.gov/disclaimer.htm",
+    "file": "federalreserve-disclaimer.html",
+    "retrieved": "2026-12-09",
+    "bytes": 85306,
+    "sha256": "65351655c14b30d9a1fe596e6bd58118d355e0636c68f0daa6d2cfddae44e44c"
+  }
+]

@@ -1,0 +1,49 @@
+# Re-downloads the Federal Reserve's Distributional Financial Accounts (dfa.zip) and
+# rebuilds data/*.csv. The DFA are updated quarterly, a few days after each Financial
+# Accounts (Z.1) release (about mid-March, June, September and December), and each
+# release revises earlier quarters, so this runs weekly in the weeks after a release
+# window and costs nothing when nothing changed. The data gate (rule 15) fails the job,
+# so nothing is committed, if the download is missing, an error page, shrunk or
+# reshaped; the build fails if the accounting identities stop holding. On green it
+# commits to main. When a new quarter appears it also opens an issue so an agent
+# updates the dated figures in README.md and datapackage.json.
+name: update
+on:
+  schedule:
+    - cron: "37 6 * 3,6,9,12 1"   # Mondays in March, June, September and December, 06:37 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch the DFA bundle
+        run: node scripts/fetch.mjs
+      - name: Build CSVs
+        run: node scripts/build.mjs
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+      - name: Commit and push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/ archive/; then echo "Data unchanged"; exit 0; fi
+          old=$(git show HEAD:data/wealth-by-group.csv | tail -n +2 | cut -d, -f1 | tail -1)
+          new=$(tail -n +2 data/wealth-by-group.csv | cut -d, -f1 | tail -1)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ archive/
+          git commit -m "Update from the Fed's DFA release (latest quarter ${new})"
+          git push
+          if [ "$old" != "$new" ]; then
+            gh issue create --title "New DFA quarter ${new}: update the dated figures" --body "The refresh added ${new} (was ${old}). README.md (lede, What stands out) and the datapackage.json description and view description quote 2026 Q2 figures and need re-checking against data/wealth-shares-by-group.csv."
+          fi
