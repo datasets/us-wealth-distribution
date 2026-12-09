@@ -39,13 +39,13 @@
     "file": "dfa-page.html",
     "retrieved": "2026-12-09",
     "bytes": 55298,
-    "sha256": "915fde178ed4ddba0d4325539af59a1c259cd46ef3cb02052e526750201a005a"
+    "sha256": "7748ec6bc97cf9ff5d32d6a9652d320d625bf8577545438e30be652210d183f9"
   },
   {
     "url": "https://www.federalreserve.gov/disclaimer.htm",
     "file": "federalreserve-disclaimer.html",
     "retrieved": "2026-12-09",
     "bytes": 85306,
-    "sha256": "65351655c14b30d9a1fe596e6bd58118d355e0636c68f0daa6d2cfddae44e44c"
+    "sha256": "3218f06c909a4519ef4aee8b25c5f268647a5ba5226643883a46aba1c7c22958"
   }
 ]
