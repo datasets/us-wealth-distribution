@@ -552,7 +552,7 @@
   "views": [
     {
       "name": "net-worth-share-top-and-bottom",
-      "title": "The richest 0.1% of Americans hold six times as much wealth as the poorest half",
+      "title": "The richest 0.1% of US households hold six times as much wealth as the poorest half",
       "description": "Share of all US household net worth held by the richest 0.1% of households and by the poorest 50%, quarterly, in percent.",
       "resourceName": "wealth-shares-by-group",
       "specType": "plot",
