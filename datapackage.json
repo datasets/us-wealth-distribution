@@ -1,7 +1,7 @@
 {
   "name": "us-wealth-distribution",
-  "title": "US Household Wealth by Wealth Group, 1989 to 2026 (Federal Reserve DFA)",
-  "description": "Quarterly US household net worth, assets and liabilities for the top 0.1%, next 0.9%, next 9%, next 40% and bottom 50% of households by wealth, from the Federal Reserve's Distributional Financial Accounts, 1989 Q3 to 2026 Q2. The top 0.1% (about 137,000 households) held about 15% of the $186 trillion total in 2026 Q2, up from under 9% in 1989; the bottom 50% (about 68 million households) held 2.3%. Updated quarterly.",
+  "title": "US household wealth by wealth group since 1989",
+  "description": "The richest 0.1% of US households, about 137,000 of them, hold 15% of all household wealth, up from 9% in 1989 and six and a half times the share of the poorest half. Quarterly net worth, assets and debts of US households by wealth group since 1989, from the Federal Reserve.",
   "version": "1.0.0",
   "status": "monitored",
   "homepage": "https://github.com/datasets/us-wealth-distribution",
@@ -552,8 +552,8 @@
   "views": [
     {
       "name": "net-worth-share-top-and-bottom",
-      "title": "Share of US household net worth: top 0.1% and bottom 50%",
-      "description": "Each group's share of all household net worth, %. The top 0.1% (about 137,000 households) rose from 8.6% in 1989 to 15% in 2026 Q2; the bottom 50% (about 68 million households) fell from 3.5% to a low of about 0.4% in 2010 to 2012 and stands at 2.3%.",
+      "title": "The richest 0.1% of Americans hold six times as much wealth as the poorest half",
+      "description": "Share of all US household net worth held by the richest 0.1% of households and by the poorest 50%, quarterly, in percent.",
       "resourceName": "wealth-shares-by-group",
       "specType": "plot",
       "spec": {
@@ -628,6 +628,9 @@
             "dy": -10,
             "textAnchor": "end"
           }
+        ],
+        "dateFields": [
+          "quarter_end"
         ]
       }
     }
