@@ -2,16 +2,16 @@
   {
     "url": "https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip (member dfa-networth-levels-detail.csv)",
     "file": "dfa-networth-levels-detail.csv",
-    "retrieved": "2026-12-09",
-    "bytes": 164017,
-    "sha256": "0ee4f48fc564fb172e0a90cca8ef325b0f8675bc89ee892e715487a5bbc59a0b"
+    "retrieved": "2026-12-21",
+    "bytes": 164846,
+    "sha256": "336f0d7b1c581f9d1bed113bac68cd1868d31c42148791dda9f58d8069187991"
   },
   {
     "url": "https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip (member dfa-networth-shares-detail.csv)",
     "file": "dfa-networth-shares-detail.csv",
-    "retrieved": "2026-12-09",
-    "bytes": 112737,
-    "sha256": "9b4fa96371bf941475893f37d70db2c8029c1a8a1225fcb5cbf87242cd9d6359"
+    "retrieved": "2026-12-21",
+    "bytes": 113197,
+    "sha256": "096447f742ff6c5dfdea350ed5a64d09da904f2563d4205bb63a5aff0cf68b3f"
   },
   {
     "url": "https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip (member dfa-data-definitions.txt)",
@@ -37,15 +37,15 @@
   {
     "url": "https://www.federalreserve.gov/releases/z1/dataviz/dfa/",
     "file": "dfa-page.html",
-    "retrieved": "2026-12-15",
-    "bytes": 55298,
-    "sha256": "32a8e165987151e1ce9c3599d2114cb67d181db1c709ad13e4eb403ca19cdfa1"
+    "retrieved": "2026-12-21",
+    "bytes": 55297,
+    "sha256": "a3430f4f5a4c65dffa32f620b2a0d9d26935c484740ffb136fbea34e15b529c4"
   },
   {
     "url": "https://www.federalreserve.gov/disclaimer.htm",
     "file": "federalreserve-disclaimer.html",
-    "retrieved": "2026-12-15",
+    "retrieved": "2026-12-21",
     "bytes": 85306,
-    "sha256": "3305f12c5cd1fd2ce1bd637555bbc6c35eb5f90d1fbe8b17e217f9bd6624613b"
+    "sha256": "989077308a02d8acb8fd6e84bfcf99084eb5987745c0636ccd91217075d898ba"
   }
 ]
