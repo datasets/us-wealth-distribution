@@ -1,7 +1,7 @@
 {
   "name": "us-wealth-distribution",
   "title": "US household wealth by wealth group since 1989",
-  "description": "The richest 0.1% of US households, about 137,000 of them, hold 15% of all household wealth, up from 9% in 1989 and six and a half times the share of the poorest half. Quarterly net worth, assets and debts of US households by wealth group since 1989, from the Federal Reserve.",
+  "description": "The richest 0.1% of US households, about 136,000 of them, hold 13% of all household wealth, up from 9% in 1989 and five times the share of the poorest half. Quarterly net worth, assets and debts of US households by wealth group since 1989, from the Federal Reserve.",
   "version": "1.0.0",
   "status": "monitored",
   "homepage": "https://github.com/datasets/us-wealth-distribution",
@@ -14,7 +14,7 @@
   ],
   "sources": [
     {
-      "title": "Federal Reserve Board, Distributional Financial Accounts (DFA), data last updated September 18, 2026",
+      "title": "Federal Reserve Board, Distributional Financial Accounts (DFA), data last updated December 18, 2026",
       "path": "https://www.federalreserve.gov/releases/z1/dataviz/dfa/"
     },
     {
@@ -102,7 +102,7 @@
           {
             "name": "minimum_wealth_cutoff_usd",
             "type": "integer",
-            "description": "Minimum net worth, in dollars, to be in the group (the Fed's Minimum Wealth Cutoff). Published only for quarters that fall on a Survey of Consumer Finances year (third quarter of 1989, 1992, 1995, ... 2022), and blank for the Bottom 50% (no lower bound) and every other quarter."
+            "description": "Minimum net worth, in dollars, to be in the group (the Fed's Minimum Wealth Cutoff). Published only for quarters that fall on a Survey of Consumer Finances year (third quarter of 1989, 1992, 1995, ... 2025), and blank for the Bottom 50% (no lower bound) and every other quarter."
           },
           {
             "name": "net_worth_per_household_usd",
@@ -552,7 +552,7 @@
   "views": [
     {
       "name": "net-worth-share-top-and-bottom",
-      "title": "The richest 0.1% of US households hold six times as much wealth as the poorest half",
+      "title": "The richest 0.1% of US households hold five times as much wealth as the poorest half",
       "description": "Share of all US household net worth held by the richest 0.1% of households and by the poorest 50%, quarterly, in percent.",
       "resourceName": "wealth-shares-by-group",
       "specType": "plot",
@@ -602,9 +602,9 @@
             "type": "text",
             "staticData": [
               {
-                "quarter_end": "2026-06-30",
-                "v": 15,
-                "label": "Top 0.1%: 15%"
+                "quarter_end": "2026-09-30",
+                "v": 13.2,
+                "label": "Top 0.1%: 13%"
               }
             ],
             "x": "quarter_end",
@@ -617,9 +617,9 @@
             "type": "text",
             "staticData": [
               {
-                "quarter_end": "2026-06-30",
-                "v": 2.3,
-                "label": "Bottom 50%: 2.3%"
+                "quarter_end": "2026-09-30",
+                "v": 2.5,
+                "label": "Bottom 50%: 2.5%"
               }
             ],
             "x": "quarter_end",

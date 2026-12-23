@@ -1,5 +1,7 @@
 # Fact check: us-wealth-distribution
 
+This check covers the September 2026 release. The README now quotes the December 2026 release (to 2026 Q3), which revised the recent quarters.
+
 Numbers to recompute from `data/*.csv` (quarters `1989:Q3` and `2026:Q2`; groups TopPt1 = top 0.1%, RemainingTop1 = next 0.9%, Next9, Next40, Bottom50), and spot-check the CSVs against `archive/`:
 
 - Total net worth 2026:Q2 (sum of five groups, `wealth-by-group.csv` net_worth, US$ million) 185,651,024 ("about $186 trillion"); 1989:Q3 20,440,523.

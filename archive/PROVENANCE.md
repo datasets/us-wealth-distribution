@@ -1,5 +1,7 @@
 # Provenance
 
+This file describes the first download (9 December 2026, the September release). `sources.json` records the current one.
+
 Retrieved 2026-12-09 by `scripts/fetch.mjs`. No key or login is needed. Every request sends `User-Agent: datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)`; no personal details. The Federal Reserve's copyright statement was read before the download (see Licence).
 
 ## What was fetched
