@@ -553,85 +553,197 @@
     {
       "name": "net-worth-share-top-and-bottom",
       "title": "The richest 0.1% of US households hold five times as much wealth as the poorest half",
-      "description": "Share of all US household net worth held by the richest 0.1% of households and by the poorest 50%, quarterly, in percent.",
-      "resourceName": "wealth-shares-by-group",
-      "specType": "plot",
+      "description": "Share of all US household wealth held by the richest 0.1% of households and by the poorest half, each quarter.",
+      "resources": [
+        "wealth-shares-by-group"
+      ],
+      "specType": "vega-lite",
       "spec": {
-        "height": 380,
-        "marginLeft": 48,
-        "x": {
-          "label": null
-        },
-        "y": {
-          "tickFormat": ",d",
-          "grid": true,
-          "domain": [
-            0,
-            16
-          ],
-          "label": "% of household net worth"
-        },
-        "marks": [
+        "width": "container",
+        "height": 360,
+        "layer": [
           {
-            "type": "line",
-            "x": "quarter_end",
-            "y": "net_worth_pct",
-            "stroke": "#111827",
-            "sort": "quarter_end",
-            "filter": [
+            "transform": [
               {
-                "field": "group",
-                "eq": "TopPt1"
-              }
-            ]
-          },
-          {
-            "type": "line",
-            "x": "quarter_end",
-            "y": "net_worth_pct",
-            "stroke": "#8b929d",
-            "sort": "quarter_end",
-            "filter": [
-              {
-                "field": "group",
-                "eq": "Bottom50"
-              }
-            ]
-          },
-          {
-            "type": "text",
-            "staticData": [
-              {
-                "quarter_end": "2026-09-30",
-                "v": 13.2,
-                "label": "Top 0.1%: 13%"
+                "filter": "datum.group == 'TopPt1' || datum.group == 'Bottom50'"
               }
             ],
-            "x": "quarter_end",
-            "y": "v",
-            "text": "label",
-            "dy": -10,
-            "textAnchor": "end"
+            "mark": {
+              "type": "line",
+              "strokeWidth": 3
+            },
+            "encoding": {
+              "x": {
+                "field": "quarter_end",
+                "type": "temporal",
+                "axis": {
+                  "title": null,
+                  "format": "%Y",
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "net_worth_pct",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    15
+                  ]
+                },
+                "axis": {
+                  "title": null,
+                  "values": [
+                    0,
+                    5,
+                    10,
+                    15
+                  ],
+                  "labelExpr": "datum.value + '%'",
+                  "domain": false,
+                  "ticks": false
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.group == 'TopPt1'",
+                  "value": "#f97316"
+                },
+                "value": "#111827"
+              },
+              "detail": {
+                "field": "group"
+              },
+              "tooltip": [
+                {
+                  "field": "group_label",
+                  "type": "nominal",
+                  "title": "Group"
+                },
+                {
+                  "field": "quarter",
+                  "type": "nominal",
+                  "title": "Quarter"
+                },
+                {
+                  "field": "net_worth_pct",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "% of wealth"
+                }
+              ]
+            }
           },
           {
-            "type": "text",
-            "staticData": [
-              {
-                "quarter_end": "2026-09-30",
-                "v": 2.5,
-                "label": "Bottom 50%: 2.5%"
+            "data": {
+              "values": [
+                {
+                  "x": "2012-01-01",
+                  "y": 14.0,
+                  "t": "Richest 0.1%"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 0,
+              "dy": 0,
+              "color": "#c2410c",
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
               }
-            ],
-            "x": "quarter_end",
-            "y": "v",
-            "text": "label",
-            "dy": -10,
-            "textAnchor": "end"
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": "1996-01-01",
+                  "y": 4.6,
+                  "t": "Poorest half"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 0,
+              "dy": 0,
+              "color": "#111827",
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          },
+          {
+            "data": {
+              "values": [
+                {
+                  "x": "2010-12-31",
+                  "y": 2.9,
+                  "t": "0.4% in 2010"
+                }
+              ]
+            },
+            "mark": {
+              "type": "text",
+              "align": "center",
+              "dx": 0,
+              "dy": 0,
+              "color": "#111827",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
           }
         ],
-        "dateFields": [
-          "quarter_end"
-        ]
+        "config": {
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12
+          },
+          "view": {
+            "stroke": null
+          }
+        }
       }
     }
   ]
