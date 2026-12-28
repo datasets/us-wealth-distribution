@@ -37,15 +37,15 @@
   {
     "url": "https://www.federalreserve.gov/releases/z1/dataviz/dfa/",
     "file": "dfa-page.html",
-    "retrieved": "2026-12-21",
+    "retrieved": "2026-12-28",
     "bytes": 55297,
-    "sha256": "a3430f4f5a4c65dffa32f620b2a0d9d26935c484740ffb136fbea34e15b529c4"
+    "sha256": "303ca1546ead932d26f839dcb98707ead48db3d0a8fe5427efffd347283b91fb"
   },
   {
     "url": "https://www.federalreserve.gov/disclaimer.htm",
     "file": "federalreserve-disclaimer.html",
-    "retrieved": "2026-12-21",
+    "retrieved": "2026-12-28",
     "bytes": 85306,
-    "sha256": "989077308a02d8acb8fd6e84bfcf99084eb5987745c0636ccd91217075d898ba"
+    "sha256": "6a9a1205eb42d9762fadf39d619119a047b8f150922a4a17cefe8cf19c7829cc"
   }
 ]
