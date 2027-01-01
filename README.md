@@ -8,6 +8,10 @@ US households held about $186 trillion of net worth in the third quarter of 2026
 - **Stocks dominate the top, houses and cars the bottom.** Corporate equities and mutual fund shares are 59% of the top 0.1%'s assets (17% in 1989), and the group holds 22% of all household equities (15% in 1989); the top 1% holds 47%. Unincorporated businesses are another 19%. The bottom 50% keeps 54% of its assets in real estate and 19% in consumer durables, such as cars, and owes debts equal to 57% of its assets, about the same as in 1989 (58%) but down from 95% in late 2010. Pensions are the middle's wealth: the next 40% holds 25% of its assets in pension entitlements and 36% in real estate.
 - **The bottom 50% owns about 12% of the housing and almost no stocks.** It holds 11.7% of household real estate (12% in 1989) and 0.4% of corporate equities and mutual fund shares (1.1% in 1989).
 
+## Stories from this data
+
+- [What if nobody could own more than $10 million?](https://datahub.io/blog/the-10-million-cap): America's 989 billionaires hold about $8.4 trillion. If no American could keep more than $10 million, the biggest fortunes would give up about 60% of GDP, some $59,000 for every American. But the bigger change would be in who has power.
+
 ## Data
 
 Three CSV files, one row per quarter and wealth group (149 quarters from 1989 Q3 to 2026 Q3, five groups, 745 rows each). Wealth groups are ranked by net worth, not income. `group` is the Fed's own code (`TopPt1`, `RemainingTop1`, `Next9`, `Next40`, `Bottom50`) and `group_label` its name (Top 0.1%, Next 0.9%, Next 9%, Next 40%, Bottom 50%). The key is `quarter` plus `group`.
